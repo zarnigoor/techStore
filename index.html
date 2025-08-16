@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Zamonaviy onlayn do'kon - eng yaxshi mahsulotlar va xizmatlar">
     <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="modal-buttons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <title>TechStore - Zamonaviy Onlayn Do'kon</title>
 </head> 
@@ -43,15 +44,15 @@
             
             <div class="splash-features">
                 <div class="feature-item">
-                    <i class="fas fa-mobile-alt"></i>
+                    <i class="fas fa-gem"></i>
                     <span>5000+ Mahsulot</span>
                 </div>
                 <div class="feature-item">
-                    <i class="fas fa-shipping-fast"></i>
+                    <i class="fas fa-rocket"></i>
                     <span>Tez Yetkazish</span>
                 </div>
                 <div class="feature-item">
-                    <i class="fas fa-shield-alt"></i>
+                    <i class="fas fa-award"></i>
                     <span>2 Yil Kafolat</span>
                 </div>
             </div>
@@ -144,8 +145,8 @@
             <div class="sidebar__social">
                 <h4>Ijtimoiy tarmoqlar</h4>
                 <div class="social-links">
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://t.me/alisher_0717"><i class="fab fa-telegram"></i></a>
+                    <a href="https://www.instagram.com/77alisher._"><i class="fab fa-instagram"></i></a>
                     <a href="#"><i class="fab fa-facebook"></i></a>
                     <a href="#"><i class="fab fa-youtube"></i></a>
                 </div>
@@ -166,7 +167,7 @@
                 <div class="hero__product-info">
                     <div class="product-showcase">
                         <div class="product-badge">Eng Mashhur</div>
-                        <h1 class="product-title">iPhone 15 Pro</h1>
+                        <h1 class="product-title">iPhone 15 Pro</h1>4
                         <div class="product-rating">
                             <div class="stars">
                                 <i class="fas fa-star"></i>
@@ -220,12 +221,6 @@
             <div class="section-header">
                 <h2 class="section-title">Mashhur Mahsulotlar</h2>
                 <p class="section-description">Eng ko'p sotilayotgan va sifatli mahsulotlar</p>
-                <div class="filter-buttons">
-                    <button class="filter-btn active" onclick="filterProducts('all')">Hammasi</button>
-                    <button class="filter-btn" onclick="filterProducts('smartphones')">Smartfonlar</button>
-                    <button class="filter-btn" onclick="filterProducts('laptops')">Noutbuklar</button>
-                    <button class="filter-btn" onclick="filterProducts('headphones')">Audio</button>
-                </div>
             </div>
             
             <div class="products__grid" id="productsGrid">
@@ -239,216 +234,6 @@
     </section>
 
 
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Mijozlar Fikri</h2>
-                <p class="section-description">15,000+ baxtli mijozlarimizning fikri</p>
-            </div>
-            <div class="testimonials__grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/photo2.png" alt="Aziz Karimov">
-                            <div class="author-info">
-                                <h4>Aziz Karimov</h4>
-                                <span>Toshkent</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Juda sifatli mahsulotlar va tez yetkazib berish. iPhone 15 ni bu yerdan oldim, hammasi zo'r!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/Logo.jpg" alt="Nodira Alieva">
-                            <div class="author-info">
-                                <h4>Nodira Alieva</h4>
-                                <span>Samarqand</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"MacBook Pro sotib oldim. Sifat va narx juda yaxshi. Qo'llab-quvvatlash xizmati ham a'lo!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/s1.png" alt="Bobur Rahimov">
-                            <div class="author-info">
-                                <h4>Bobur Rahimov</h4>
-                                <span>Namangan</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"AirPods Pro harid qildim. Sifat a'lo, tez yetkazib berishdi. 5 yulduzga loyiq!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/s2.png" alt="Malika Tursunova">
-                            <div class="author-info">
-                                <h4>Malika Tursunova</h4>
-                                <span>Andijon</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Samsung Galaxy S24 olganman. Juda zo'r telefon, kamera ham a'lo. Tavsiya qilaman!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/s3.png" alt="Otabek Nazarov">
-                            <div class="author-info">
-                                <h4>Otabek Nazarov</h4>
-                                <span>Farg'ona</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"PlayStation 5 oldim. Juda tez yetkazib berishdi. Sifat va xizmat darajasi yuqori!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/b1.jpg" alt="Dilafruz Mirzaeva">
-                            <div class="author-info">
-                                <h4>Dilafruz Mirzaeva</h4>
-                                <span>Buxoro</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Dell XPS 13 laptop harid qildim. Ishlatish oson, sifat a'lo. Raxmat TechStore!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/b2.jpg" alt="Jasur Qodirov">
-                            <div class="author-info">
-                                <h4>Jasur Qodirov</h4>
-                                <span>Sirdaryo</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Sony kamera sotib oldim. Professional sifat, narxi ham mos. Juda mamnunman!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/b3.jpg" alt="Zarina Usmonova">
-                            <div class="author-info">
-                                <h4>Zarina Usmonova</h4>
-                                <span>Jizzax</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Headphone harid qildim. Audio sifati juda yaxshi. 24/7 qo'llab-quvvatlash zo'r!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/background.png" alt="Farrux Xoliqov">
-                            <div class="author-info">
-                                <h4>Farrux Xoliqov</h4>
-                                <span>Qashqadaryo</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Gaming aksessuarlar sotib oldim. Sifat va narx perfect. Doim TechStore dan olaman!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-card__header">
-                        <div class="testimonial-card__author">
-                            <img src="images/image F.jpg" alt="Shoira Aminova">
-                            <div class="author-info">
-                                <h4>Shoira Aminova</h4>
-                                <span>Surxondaryo</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p>"Smartwatch oldim. Funksiyalari ko'p, dizayni chiroyli. Eng yaxshi onlayn do'kon!"</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- About Section -->
     <section id="about" class="about">
@@ -507,99 +292,25 @@
     <section class="partners">
         <div class="container">
             <div class="section-header">
-                <div class="partners-badge">Ishonchli Hamkorlik</div>
                 <h2 class="section-title">Bizning <span class="highlight">Hamkorlarimiz</span></h2>
-                <p class="section-description">Dunyoning eng yirik va mashhur tech brendlari bilan ishlaymiz</p>
-                <div class="partners-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">50+</span>
-                        <span class="stat-label">Global brendlar</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Yil tajriba</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">99%</span>
-                        <span class="stat-label">Mijoz mamnuniyati</span>
-                    </div>
-                </div>
+                <p class="section-description">Dunyoning mashhur tech brendlari bilan hamkorlik</p>
             </div>
             
-            <div class="partners__showcase">
-                <div class="partners__grid">
-                    <div class="partner-card featured">
-                        <div class="partner-overlay">
-                            <h4>Apple</h4>
-                            <p>Premium mahsulotlar</p>
-                        </div>
-                        <img src="./images/partner1.png" alt="Apple">
-                        <div class="partner-badge">Asosiy hamkor</div>
-                    </div>
-                    
-                    <div class="partner-card">
-                        <div class="partner-overlay">
-                            <h4>Samsung</h4>
-                            <p>Innovatsion texnologiya</p>
-                        </div>
-                        <img src="./images/partner2.png" alt="Samsung">
-                    </div>
-                    
-                    <div class="partner-card">
-                        <div class="partner-overlay">
-                            <h4>Sony</h4>
-                            <p>Audio va kamera</p>
-                        </div>
-                        <img src="./images/partner3.png" alt="Sony">
-                    </div>
-                    
-                    <div class="partner-card">
-                        <div class="partner-overlay">
-                            <h4>LG</h4>
-                            <p>Smart texnologiya</p>
-                        </div>
-                        <img src="./images/partner4.jpg" alt="LG">
-                    </div>
-                    
-                    <div class="partner-card">
-                        <div class="partner-overlay">
-                            <h4>Huawei</h4>
-                            <p>5G va telefonlar</p>
-                        </div>
-                        <img src="./images/partner5.png" alt="Huawei">
-                    </div>
+            <div class="partners__grid">
+                <div class="partner-logo">
+                    <img src="./images/partner1.png" alt="Apple">
                 </div>
-                
-                <div class="partners-features">
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-handshake"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h4>Rasmi Hamkorlik</h4>
-                            <p>Barcha brendlar bilan rasmiy shartnomalar</p>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h4>100% Original</h4>
-                            <p>Faqat asl mahsulotlar va kafolat</p>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-shipping-fast"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h4>Tezkor Yetkazish</h4>
-                            <p>To'g'ridan-to'g'ri zavod yetkazish</p>
-                        </div>
-                    </div>
+                <div class="partner-logo">
+                    <img src="./images/partner2.png" alt="Samsung">
+                </div>
+                <div class="partner-logo">
+                    <img src="./images/partner3.png" alt="Sony">
+                </div>
+                <div class="partner-logo">
+                    <img src="./images/partner4.jpg" alt="LG">
+                </div>
+                <div class="partner-logo">
+                    <img src="./images/partner5.png" alt="Huawei">
                 </div>
             </div>
         </div>
@@ -607,125 +318,65 @@
 
     <!-- Contact Section -->
     <section id="contact" class="contact">
-        <div class="contact__background">
-            <div class="bg-shape shape-1"></div>
-            <div class="bg-shape shape-2"></div>
-            <div class="bg-shape shape-3"></div>
-            <div class="bg-shape shape-4"></div>
-        </div>
-        
-        <div class="contact__split">
-            <div class="contact__left">
-                <div class="contact__info-card">
-                    <div class="contact-badge">24/7 Aloqa</div>
-                    <h1 class="contact-title">Biz Bilan <span class="highlight">Bog'laning</span></h1>
-                    
-                    <div class="contact-rating">
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <span class="rating-text">(5000+ baxtli mijozlar)</span>
-                    </div>
-                    
-                    <p class="contact-description">
-                        Har qanday savol yoki taklifingiz bo'lsa, bizga murojaat qiling. Bizning professional jamoa sizga 24/7 xizmat ko'rsatishga tayyor.
-                    </p>
-                    
-                    <div class="contact-features">
-                        <div class="feature">
-                            <i class="fas fa-clock"></i>
-                            <span>24/7 qo'llab-quvvatlash</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fas fa-headset"></i>
-                            <span>Professional jamoa</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fas fa-rocket"></i>
-                            <span>Tez javob berish</span>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-methods">
-                        <a href="https://maps.google.com/?q=Toshkent,+Chilonzor+tumani" target="_blank" class="contact-item clickable">
-                            <div class="contact-icon">
+        <div class="container">
+            <div class="contact__content">
+                <div class="section-header">
+                    <h2 class="section-title">Biz Bilan Bog'laning</h2>
+                    <p class="section-description">Savollaringiz bo'yicha bizga yozing</p>
+                </div>
+                
+                <div class="contact__grid">
+                    <div class="contact__info">
+                        <a href="https://maps.google.com/?q=Toshkent,+Chilonzor+tumani" target="_blank" class="contact-item contact-link">
+                            <div class="contact-icon contact-icon--location">
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
                             <div class="contact-details">
                                 <h4>Manzil</h4>
                                 <p>Toshkent, Chilonzor tumani</p>
                             </div>
-                            <div class="contact-action">
-                                <i class="fas fa-external-link-alt"></i>
-                            </div>
                         </a>
-                        <a href="tel:+998901234567" class="contact-item clickable">
-                            <div class="contact-icon">
+                        
+                        <a href="tel:+998992360631" class="contact-item contact-link">
+                            <div class="contact-icon contact-icon--phone">
                                 <i class="fas fa-phone"></i>
                             </div>
                             <div class="contact-details">
                                 <h4>Telefon</h4>
                                 <p>+998 99 236 06 31</p>
                             </div>
-                            <div class="contact-action">
-                                <i class="fas fa-phone-alt"></i>
-                            </div>
                         </a>
-                        <a href="mailto:info@techstore.uz" class="contact-item clickable">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
+                        
+                        <a href="https://www.abdusalomovv.uz/" target="_blank" class="contact-item contact-link">
+                            <div class="contact-icon contact-icon--website">
+                                <i class="fas fa-globe"></i>
                             </div>
                             <div class="contact-details">
-                                <h4>Email</h4>
-                                <p>https://www.abdusalomovv.uz/</p>
-                            </div>
-                            <div class="contact-action">
-                                <i class="fas fa-envelope-open"></i>
+                                <h4>Website</h4>
+                                <p>www.abdusalomovv.uz</p>
                             </div>
                         </a>
                     </div>
-                </div>
-            </div>
-            
-            <div class="contact__right">
-                <div class="contact__form-card">
-                    <div class="form-header">
-                        <h3>Xabar Yuborish</h3>
-                        <p>Biz bilan bog'laning va savollaringizga javob oling</p>
-                    </div>
                     
-                    <form class="contact__form">
-                        <div class="input-group">
-                            <i class="fas fa-user"></i>
-                            <input type="text" placeholder="Ismingiz" required>
-                        </div>
-                        
-                        <div class="input-group">
-                            <i class="fas fa-envelope"></i>
-                            <input type="email" placeholder="Email manzilingiz" required>
-                        </div>
-                        
-                        <div class="input-group">
-                            <i class="fas fa-phone"></i>
-                            <input type="tel" placeholder="Telefon raqamingiz" required>
-                        </div>
-                        
-                        <div class="input-group">
-                            <i class="fas fa-comment"></i>
-                            <textarea placeholder="Xabaringiz..." rows="5" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn--primary btn--large">
-                            <i class="fas fa-paper-plane"></i> Xabar Yuborish
-                        </button>
-                    </form>
-                    
-                    <div class="form-footer">
-                        <p>Sizning shaxsiy ma'lumotlaringiz <a href="#">maxfiylik siyosati</a> asosida himoyalanadi</p>
+                    <div class="contact__form-card">
+                        <form class="contact__form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <input type="text" placeholder="Ismingiz" required>
+                                </div>
+                                <div class="input-group">
+                                    <input type="email" placeholder="Email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <textarea placeholder="Xabaringiz..." rows="4" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary">
+                                <i class="fas fa-paper-plane"></i> Yuborish
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -741,8 +392,8 @@
                         <h2><i class="fas fa-store"></i> TechStore</h2>
                         <p>O'zbekistondagi eng yaxshi tech do'kon. Sifat va ishonch bizning kafolatin.</p>
                         <div class="social-links">
-                            <a href="#"><i class="fab fa-telegram"></i></a>
-                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="https://t.me/alisher_0717"><i class="fab fa-telegram"></i></a>
+                            <a href="https://www.instagram.com/77alisher._"><i class="fab fa-instagram"></i></a>
                             <a href="#"><i class="fab fa-facebook"></i></a>
                             <a href="#"><i class="fab fa-youtube"></i></a>
                         </div>
@@ -843,18 +494,16 @@
                 <div id="loginForm" class="auth-form active">
                     <form onsubmit="handleLogin(event)">
                         <div class="form-group">
-                            <label for="loginEmail">Email</label>
                             <div class="input-group">
                                 <i class="fas fa-envelope"></i>
-                                <input type="email" id="loginEmail" placeholder="email@example.com" required>
+                                <input type="email" id="loginEmail" placeholder="" required>
                             </div>
                         </div>
                         
                         <div class="form-group">
-                            <label for="loginPassword">Parol</label>
                             <div class="input-group">
                                 <i class="fas fa-lock"></i>
-                                <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required>
+                                <input type="password" id="loginPassword" placeholder="" required>
                                 <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
                                     <i class="fas fa-eye"></i>
                                 </button>
@@ -873,18 +522,11 @@
                         <button type="submit" class="btn btn--primary btn--full">Kirish</button>
                     </form>
                     
-                    <div class="divider">
-                        <span>yoki</span>
-                    </div>
                     
                     <div class="social-login">
                         <button class="social-btn google-btn">
                             <i class="fab fa-google"></i>
                             Google orqali kirish
-                        </button>
-                        <button class="social-btn facebook-btn">
-                            <i class="fab fa-facebook-f"></i>
-                            Facebook orqali kirish
                         </button>
                     </div>
                 </div>
@@ -893,26 +535,23 @@
                 <div id="registerForm" class="auth-form">
                     <form onsubmit="handleRegister(event)">
                         <div class="form-group">
-                            <label for="registerName">To'liq ism</label>
                             <div class="input-group">
                                 <i class="fas fa-user"></i>
-                                <input type="text" id="registerName" placeholder="Ismingizni kiriting" required>
+                                <input type="text" id="registerName" placeholder="" required>
                             </div>
                         </div>
                         
                         <div class="form-group">
-                            <label for="registerEmail">Email</label>
                             <div class="input-group">
                                 <i class="fas fa-envelope"></i>
-                                <input type="email" id="registerEmail" placeholder="email@example.com" required>
+                                <input type="email" id="registerEmail" placeholder="" required>
                             </div>
                         </div>
                         
                         <div class="form-group">
-                            <label for="registerPassword">Parol</label>
                             <div class="input-group">
                                 <i class="fas fa-lock"></i>
-                                <input type="password" id="registerPassword" placeholder="Kuchli parol yarating" required>
+                                <input type="password" id="registerPassword" placeholder="" required>
                                 <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
                                     <i class="fas fa-eye"></i>
                                 </button>
@@ -931,6 +570,26 @@
                         <button type="submit" class="btn btn--primary btn--full">Ro'yxatdan o'tish</button>
                     </form>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Modal -->
+    <div id="reviewsModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="ecommerce.closeReviewsModal()">&times;</span>
+            <div id="reviewsModalContent">
+                <!-- Reviews will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <span class="close" onclick="ecommerce.closeCheckoutModal()">&times;</span>
+            <div id="checkoutModalContent">
+                <!-- Checkout details will be loaded here -->
             </div>
         </div>
     </div>

@@ -3,7 +3,6 @@ class ECommerceApp {
     constructor() {
         this.cart = JSON.parse(localStorage.getItem('cart')) || [];
         this.products = [];
-        this.currentTestimonial = 0;
         this.currentFilter = 'all';
         
         this.init();
@@ -14,7 +13,6 @@ class ECommerceApp {
         this.updateCartCount();
         this.setupEventListeners();
         this.renderProducts();
-        this.startTestimonialSlider();
         this.setupScrollEffects();
         this.startHeroSlideshow();
     }
@@ -28,11 +26,11 @@ class ECommerceApp {
                 category: "smartphones",
                 price: 15000000,
                 oldPrice: 17000000,
-                image: "images/Photo.png",
+                image: "images/iphone.png",
                 rating: 5,
-                reviews: 124,
+                reviews: 150,
                 badge: "Yangi",
-                description: "Eng yangi iPhone 15 Pro titanium korpus bilan"
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 2,
@@ -40,35 +38,35 @@ class ECommerceApp {
                 category: "laptops",
                 price: 18000000,
                 oldPrice: 20000000,
-                image: "images/image F.jpg",
+                image: "images/mackbook.jpg",
                 rating: 5,
-                reviews: 89,
+                reviews: 150,
                 badge: "Chegirma",
-                description: "M2 chip bilan yangi MacBook Air"
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 3,
-                name: "AirPods Pro",
+                name: "Apple Watch pro",
                 category: "headphones",
                 price: 3500000,
                 oldPrice: 4000000,
                 image: "images/image S.jpg",
-                rating: 4,
-                reviews: 256,
+                rating: 5,
+                reviews: 150,
                 badge: "Hit",
-                description: "Noise cancellation bilan AirPods Pro"
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 4,
                 name: "Canon EOS R6",
                 category: "cameras",
                 price: 25000000,
-                oldPrice: null,
-                image: "images/image Q.jpg",
+                oldPrice: 27000000,
+                image: "images/Canon EOS R6.jpg",
                 rating: 5,
-                reviews: 67,
-                badge: null,
-                description: "Professional fotograf kamerasi"
+                reviews: 150,
+                badge: "Yangi",
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 5,
@@ -76,11 +74,11 @@ class ECommerceApp {
                 category: "gaming",
                 price: 8500000,
                 oldPrice: 9000000,
-                image: "images/b1.jpg",
+                image: "images/PlayStation 5.webp",
                 rating: 5,
-                reviews: 342,
-                badge: "Mashhur",
-                description: "Sony PlayStation 5 gaming console"
+                reviews: 150,
+                badge: "Hit",
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 6,
@@ -88,23 +86,23 @@ class ECommerceApp {
                 category: "smartphones",
                 price: 12000000,
                 oldPrice: 13500000,
-                image: "images/b2.jpg",
-                rating: 4,
-                reviews: 198,
-                badge: "Yangi",
-                description: "Samsung flagman smartfoni"
+                image: "images/Samsung Galaxy S24.jpg",
+                rating: 5,
+                reviews: 150,
+                badge: "Chegirma",
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 7,
                 name: "Dell XPS 13",
                 category: "laptops",
                 price: 16000000,
-                oldPrice: null,
-                image: "images/b3.jpg",
-                rating: 4,
-                reviews: 156,
-                badge: null,
-                description: "Ultra-portable laptop"
+                oldPrice: 18000000,
+                image: "images/Dell XPS 13.webp",
+                rating: 5,
+                reviews: 150,
+                badge: "Mashhur",
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             },
             {
                 id: 8,
@@ -112,11 +110,11 @@ class ECommerceApp {
                 category: "headphones",
                 price: 4200000,
                 oldPrice: 4800000,
-                image: "images/background.png",
+                image: "images/Sony WH-1000XM5.webp",
                 rating: 5,
-                reviews: 289,
-                badge: "Eng yaxshi",
-                description: "Wireless noise canceling headphones"
+                reviews: 150,
+                badge: "Yangi",
+                description: "Zamonaviy texnologiya va professional sifat. Eng yaxshi xususiyatlar bilan jihozlangan mahsulot."
             }
         ];
     }
@@ -135,7 +133,7 @@ class ECommerceApp {
 
         productsGrid.innerHTML = filteredProducts.map(product => `
             <div class="product-card fade-in" data-category="${product.category}">
-                <div class="product-card__image">
+                <div class="product-card__image" onclick="ecommerce.viewProduct(${product.id})" style="cursor: pointer;">
                     <img src="${product.image}" alt="${product.name}" onerror="this.src='images/Logo.jpg'">
                     ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
                 </div>
@@ -312,9 +310,6 @@ class ECommerceApp {
         if (productModal && productModalContent) {
             productModalContent.innerHTML = `
                 <div class="product-detail">
-                    <div class="product-detail__image">
-                        <img src="${product.image}" alt="${product.name}" onerror="this.src='images/Logo.jpg'">
-                    </div>
                     <div class="product-detail__info">
                         <span class="product-category">${this.getCategoryName(product.category)}</span>
                         <h2>${product.name}</h2>
@@ -329,10 +324,13 @@ class ECommerceApp {
                         <p>${product.description}</p>
                         <div class="product-actions" style="margin-top: 30px;">
                             <button class="btn btn--primary" onclick="ecommerce.addToCart(${product.id})" style="margin-right: 10px;">
-                                <i class="fas fa-shopping-cart"></i> Savatga qo'shish
+                                <i class="fas fa-shopping-cart"></i> Savatga
                             </button>
-                            <button class="btn btn--secondary" onclick="ecommerce.buyNow(${product.id})">
-                                <i class="fas fa-bolt"></i> Darhol xarid qilish
+                            <button class="btn btn--secondary" onclick="ecommerce.buyNow(${product.id})" style="margin-right: 10px;">
+                                <i class="fas fa-bolt"></i>  Sotibolish
+                            </button>
+                            <button class="btn btn--tertiary" onclick="ecommerce.showReviews(${product.id})">
+                                <i class="fas fa-comments"></i>  Fikrlar
                             </button>
                         </div>
                     </div>
@@ -362,14 +360,85 @@ class ECommerceApp {
         }
 
         const total = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        const orderSummary = this.cart.map(item => `${item.name} x${item.quantity}`).join('\n');
         
-        alert(`Buyurtma berish:\n\n${orderSummary}\n\nJami: ${this.formatPrice(total)}\n\nTo'lov sahifasiga yo'naltirilmoqda...`);
+        this.showCheckoutModal(total);
+    }
+
+    showCheckoutModal(total) {
+        const checkoutModal = document.getElementById('checkoutModal');
+        const checkoutModalContent = document.getElementById('checkoutModalContent');
         
+        if (checkoutModal && checkoutModalContent) {
+            checkoutModalContent.innerHTML = `
+                <div class="checkout-container">
+                    <div class="checkout-header">
+                        <h2><i class="fas fa-shopping-bag"></i> Buyurtma berish</h2>
+                        <p>Buyurtmangizni tasdiqlang</p>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>Buyurtma tafsilotlari</h3>
+                        <div class="order-items">
+                            ${this.cart.map(item => `
+                                <div class="order-item">
+                                    <span class="item-name">${item.name}</span>
+                                    <span class="item-quantity">x${item.quantity}</span>
+                                    <span class="item-price">${this.formatPrice(item.price * item.quantity)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-total">
+                            <strong>Jami: ${this.formatPrice(total)}</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-form">
+                        <h3>Yetkazib berish ma'lumotlari</h3>
+                        <form class="delivery-form">
+                            <div class="form-group">
+                                <label>To'liq ism</label>
+                                <input type="text" placeholder="Ismingizni kiriting" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon raqam</label>
+                                <input type="tel" placeholder="+998 99 123 45 67" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Manzil</label>
+                                <textarea placeholder="To'liq manzilingizni kiriting" rows="3" required></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <button class="btn-checkout btn-cancel" onclick="ecommerce.closeCheckoutModal()">
+                            <i class="fas fa-times"></i> Bekor qilish
+                        </button>
+                        <button class="btn-checkout btn-confirm" onclick="ecommerce.confirmOrder()">
+                            <i class="fas fa-check"></i> Buyurtma berish
+                        </button>
+                    </div>
+                </div>
+            `;
+            checkoutModal.style.display = 'block';
+        }
+    }
+
+    closeCheckoutModal() {
+        const checkoutModal = document.getElementById('checkoutModal');
+        if (checkoutModal) {
+            checkoutModal.style.display = 'none';
+        }
+    }
+
+    confirmOrder() {
         // Here you would integrate with a payment gateway
         this.showNotification('Buyurtma muvaffaqiyatli yuborildi!', 'success');
         this.clearCart();
-        this.toggleCart();
+        this.closeCheckoutModal();
+        if (document.getElementById('cartModal').style.display === 'block') {
+            this.toggleCart();
+        }
     }
 
     // Filter functionality
@@ -395,7 +464,7 @@ class ECommerceApp {
         if (productsGrid) {
             productsGrid.innerHTML = searchResults.map(product => `
                 <div class="product-card fade-in" data-category="${product.category}">
-                    <div class="product-card__image">
+                    <div class="product-card__image" onclick="ecommerce.viewProduct(${product.id})" style="cursor: pointer;">
                         <img src="${product.image}" alt="${product.name}" onerror="this.src='images/Logo.jpg'">
                         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
                     </div>
@@ -427,55 +496,132 @@ class ECommerceApp {
         }
     }
 
-    // Testimonial animations
-    startTestimonialSlider() {
-        // Grid layout doesn't need slider functionality
-        // Instead, we'll add scroll animations
-        this.animateTestimonials();
-    }
-
-    animateTestimonials() {
-        const testimonials = document.querySelectorAll('.testimonial-card');
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, index * 100);
-                }
-            });
-        }, observerOptions);
-
-        testimonials.forEach(testimonial => {
-            testimonial.style.opacity = '0';
-            testimonial.style.transform = 'translateY(30px)';
-            testimonial.style.transition = 'all 0.6s ease';
-            observer.observe(testimonial);
-        });
-    }
-
-    nextTestimonial() {
-        // Keep for backward compatibility but not used in grid layout
-    }
-
-    prevTestimonial() {
-        // Keep for backward compatibility but not used in grid layout
-    }
 
     // Utility functions
     toggleWishlist(productId) {
-        this.showNotification('Sevimlilar funksiyasi tez orada!', 'info');
+        // Find all heart buttons for this product
+        const heartButtons = document.querySelectorAll(`button[onclick="ecommerce.toggleWishlist(${productId})"] i`);
+        
+        heartButtons.forEach(heartIcon => {
+            if (heartIcon.style.color === 'red') {
+                // Remove from wishlist - make it normal color
+                heartIcon.style.color = '';
+                this.showNotification('Sevimlilardan olib tashlandi', 'info');
+            } else {
+                // Add to wishlist - make it red
+                heartIcon.style.color = 'red';
+                this.showNotification('Sevimlilarga qo\'shildi!', 'success');
+            }
+        });
     }
 
     loadMoreProducts() {
         this.showNotification('Ko\'proq mahsulotlar yuklanmoqda...', 'info');
         // Here you would load more products from API
+    }
+
+    // Reviews modal functions
+    showReviews(productId) {
+        const product = this.products.find(p => p.id === productId);
+        if (!product) return;
+
+        const reviewsModal = document.getElementById('reviewsModal');
+        const reviewsModalContent = document.getElementById('reviewsModalContent');
+        
+        if (reviewsModal && reviewsModalContent) {
+            reviewsModalContent.innerHTML = `
+                <div class="reviews-container">
+                    <div class="reviews-header">
+                        <h2><i class="fas fa-comments"></i> ${product.name} - Mijozlar fikri</h2>
+                        <div class="reviews-summary">
+                            <div class="rating-overview">
+                                ${this.generateStars(product.rating)}
+                                <span class="rating-number">${product.rating}.0</span>
+                                <span class="total-reviews">(${product.reviews} ta sharh)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        ${this.generateReviews(product.id)}
+                    </div>
+                </div>
+            `;
+            reviewsModal.style.display = 'block';
+        }
+    }
+
+    generateReviews(productId) {
+        const reviews = [
+            {
+                name: "Aziz Karimov",
+                location: "Toshkent",
+                rating: 5,
+                comment: "Juda sifatli mahsulot! Tez yetkazib berishdi, hammasi zo'r. Tavsiya qilaman!",
+                date: "2024-01-15",
+                avatar: "images/photo2.png"
+            },
+            {
+                name: "Nodira Alieva", 
+                location: "Samarqand",
+                rating: 5,
+                comment: "Sifat va narx juda yaxshi. Qo'llab-quvvatlash xizmati ham a'lo!",
+                date: "2024-01-10", 
+                avatar: "images/Logo.jpg"
+            },
+            {
+                name: "Bobur Rahimov",
+                location: "Namangan", 
+                rating: 5,
+                comment: "A'lo sifat, tez yetkazib berishdi. 5 yulduzga loyiq!",
+                date: "2024-01-08",
+                avatar: "images/s1.png"
+            },
+            {
+                name: "Malika Tursunova",
+                location: "Andijon",
+                rating: 4,
+                comment: "Juda zo'r mahsulot, tavsiya qilaman! Sifat a'lo.",
+                date: "2024-01-05",
+                avatar: "images/s2.png"
+            },
+            {
+                name: "Otabek Nazarov",
+                location: "Farg'ona",
+                rating: 5, 
+                comment: "Juda tez yetkazib berishdi. Sifat va xizmat darajasi yuqori!",
+                date: "2024-01-03",
+                avatar: "images/s3.png"
+            }
+        ];
+
+        return reviews.map(review => `
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <img src="${review.avatar}" alt="${review.name}" class="reviewer-avatar">
+                        <div class="reviewer-details">
+                            <h4>${review.name}</h4>
+                            <span class="reviewer-location">${review.location}</span>
+                        </div>
+                    </div>
+                    <div class="review-meta">
+                        <div class="review-rating">
+                            ${this.generateStars(review.rating)}
+                        </div>
+                        <span class="review-date">${review.date}</span>
+                    </div>
+                </div>
+                <p class="review-text">"${review.comment}"</p>
+            </div>
+        `).join('');
+    }
+
+    closeReviewsModal() {
+        const reviewsModal = document.getElementById('reviewsModal');
+        if (reviewsModal) {
+            reviewsModal.style.display = 'none';
+        }
     }
 
     showNotification(message, type = 'info') {
@@ -589,7 +735,7 @@ class ECommerceApp {
     startHeroSlideshow() {
         const heroProducts = [
             {
-                image: "images/iphone.jpg",
+                image: "images/iphone.png",
                 badge: "Eng Mashhur",
                 title: "iPhone 15 Pro",
                 rating: 5,
@@ -605,7 +751,7 @@ class ECommerceApp {
                 ]
             },
             {
-                image: "images/macbook.jpg",
+                image: "images/mackbook.jpg",
                 badge: "Yangi",
                 title: "MacBook Air M2",
                 rating: 5,
@@ -621,19 +767,35 @@ class ECommerceApp {
                 ]
             },
             {
-                image: "images/naushnik.jpg",
-                badge: "Hit Mahsulot",
-                title: "AirPods Pro",
-                rating: 4,
-                reviews: 256,
-                description: "Active Noise Cancellation bilan AirPods Pro. Spatial audio va Adaptive Transparency texnologiyalari.",
-                currentPrice: "3,500,000 so'm",
-                oldPrice: "4,000,000 so'm",
-                discount: "13% chegirma",
+                image: "images/image S.jpg",
+                badge: "Premium",
+                title: "Apple Watch Ultra",
+                rating: 5,
+                reviews: 178,
+                description: "Apple Watch Ultra titanium korpus bilan. GPS, Cellular va eng kuchli batareya. Sport va sarguzasht uchun ideal.",
+                currentPrice: "8,500,000 so'm",
+                oldPrice: "9,200,000 so'm",
+                discount: "8% chegirma",
                 features: [
-                    { icon: "fas fa-volume-mute", text: "Noise Cancellation" },
-                    { icon: "fas fa-water", text: "Suv o'tkazmaydigan" },
-                    { icon: "fas fa-music", text: "Spatial Audio" }
+                    { icon: "fas fa-heartbeat", text: "Health Monitoring" },
+                    { icon: "fas fa-swimmer", text: "Suv o'tkazmaydigan" },
+                    { icon: "fas fa-satellite", text: "GPS + Cellular" }
+                ]
+            },
+            {
+                image: "images/Samsung Galaxy S24.jpg",
+                badge: "AI Phone",
+                title: "Samsung Galaxy S24",
+                rating: 5,
+                reviews: 203,
+                description: "Galaxy AI bilan Samsung Galaxy S24. Professional kamera, Snapdragon processor va kun bo'yi batareya.",
+                currentPrice: "12,000,000 so'm",
+                oldPrice: "13,500,000 so'm",
+                discount: "11% chegirma",
+                features: [
+                    { icon: "fas fa-brain", text: "Galaxy AI" },
+                    { icon: "fas fa-camera", text: "200MP Camera" },
+                    { icon: "fas fa-bolt", text: "Fast Charging" }
                 ]
             }
         ];
@@ -641,20 +803,25 @@ class ECommerceApp {
         let currentSlide = 0;
 
         const updateHeroContent = () => {
-            const heroSection = document.querySelector('.hero');
+            const heroLeft = document.querySelector('.hero__left');
             const productInfo = document.querySelector('.product-showcase');
             
-            if (!heroSection || !productInfo) return;
+            if (!heroLeft || !productInfo) return;
 
             const product = heroProducts[currentSlide];
             
-            // Update background image for full screen
-            heroSection.style.opacity = '0.3';
+            // Slide effect from right to left
+            heroLeft.style.transition = 'transform 0.5s ease-in-out';
+            heroLeft.style.transform = 'translateX(-100%)';
             
             setTimeout(() => {
-                heroSection.style.backgroundImage = `url('${product.image}')`;
-                heroSection.style.opacity = '1';
-            }, 500);
+                heroLeft.innerHTML = `<img src="${product.image}" alt="${product.title}">`;
+                heroLeft.style.transform = 'translateX(100%)';
+                
+                setTimeout(() => {
+                    heroLeft.style.transform = 'translateX(0)';
+                }, 50);
+            }, 250);
 
             // Update product info with fade effect
             productInfo.style.opacity = '0.3';
@@ -706,10 +873,10 @@ class ECommerceApp {
         // Set initial content
         updateHeroContent();
 
-        // Start slideshow after 3 seconds
+        // Start slideshow after 2 seconds
         setTimeout(() => {
-            setInterval(updateHeroContent, 6000); // Change every 6 seconds
-        }, 3000);
+            setInterval(updateHeroContent, 3000); // Change every 3 seconds
+        }, 2000);
     }
 
     // Setup scroll effects
@@ -845,17 +1012,6 @@ function loadMoreProducts() {
     }
 }
 
-function nextTestimonial() {
-    if (window.ecommerce) {
-        window.ecommerce.nextTestimonial();
-    }
-}
-
-function prevTestimonial() {
-    if (window.ecommerce) {
-        window.ecommerce.prevTestimonial();
-    }
-}
 
 function closeProductModal() {
     if (window.ecommerce) {
@@ -1055,102 +1211,3 @@ document.addEventListener('DOMContentLoaded', () => {
     window.ecommerce = new ECommerceApp();
 });
 
-// Add some additional CSS for animations and notifications
-const additionalStyles = `
-<style>
-.notification {
-    font-family: var(--font-primary);
-}
-
-.product-detail {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    padding: 2rem;
-}
-
-.product-detail__image img {
-    width: 100%;
-    border-radius: var(--border-radius-lg);
-}
-
-.product-detail__info {
-    display: flex;
-    flex-direction: column;
-}
-
-@media (max-width: 768px) {
-    .product-detail {
-        grid-template-columns: 1fr;
-        padding: 1rem;
-    }
-    
-    .header__nav.mobile-active {
-        display: block;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: white;
-        box-shadow: var(--shadow-lg);
-        padding: 1rem;
-    }
-    
-    .header__nav.mobile-active .nav__list {
-        flex-direction: column;
-        gap: 1rem;
-    }
-}
-
-.fade-in {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-section {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease;
-}
-</style>
-`;
-
-// Cart notification styles
-const cartNotificationStyles = `
-<style>
-.cart-notification {
-    font-family: var(--font-primary);
-}
-
-.cart-notification img {
-    width: 50px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-}
-
-.cart-notification__info h5 {
-    margin: 0 0 4px 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    line-height: 1.2;
-}
-
-.cart-notification__info p {
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--success-color);
-    font-weight: 500;
-}
-
-.cart-notification .fas.fa-check-circle {
-    color: var(--success-color);
-    font-size: 1.2rem;
-}
-</style>
-`;
-
-document.head.insertAdjacentHTML('beforeend', additionalStyles);
-document.head.insertAdjacentHTML('beforeend', cartNotificationStyles);
